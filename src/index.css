@@ -1,0 +1,48 @@
+@import 'tailwindcss' source('./');
+
+@theme {
+  --color-graphite: #131518;
+  --color-bone: #e8e5df;
+  --color-dim: #858c96;
+  --color-slot: #262a30;
+  --color-line: #22262b;
+  --color-link: #8fbcff; /* links only, so anything blue is clickable */
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-graphite text-bone font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-link;
+  }
+  ::selection {
+    @apply bg-link text-graphite;
+  }
+}
+
+@utility link {
+  @apply text-link underline decoration-link/40 decoration-1 underline-offset-4 transition-colors hover:decoration-link hover:decoration-2;
+}
+
+/* The one moment of motion: gone days fill in, in order, on first load. */
+@keyframes fill {
+  from {
+    background-color: var(--color-slot);
+    color: var(--color-dim);
+  }
+}
+.gone {
+  animation: fill 400ms ease-out backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
