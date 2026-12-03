@@ -56,9 +56,10 @@ export const issues = [
   },
 ]
 
+// actor: who acted ('owners' | 'players' | 'neutral'); sets the event's color on the page.
 export const timeline = [
-  { when: '2026-11-03', text: 'MLB proposes a $258.2 million cap and $180.2 million floor, phased in from 2028.', source: 'cap' },
-  { when: '2026-12-01', text: 'Talks end without a deal about 8½ hours before the deadline. Commissioner Rob Manfred announces a lockout.', source: 'ap' },
-  { when: '2026-12-01T23:59:00-05:00', text: 'The 2022–26 collective bargaining agreement expires.', source: 'mlbtr' },
-  { when: '2026-12-02T00:01:00-05:00', text: 'Owners lock out the players. Signings, trades and 40-man roster moves stop.', source: 'mlbtr' },
+  { when: '2026-11-03', actor: 'owners', text: 'MLB proposes a $258.2 million cap and $180.2 million floor, phased in from 2028.', source: 'cap' },
+  { when: '2026-12-01', actor: 'owners', text: 'Talks end without a deal about 8½ hours before the deadline. Commissioner Rob Manfred announces a lockout.', source: 'ap' },
+  { when: '2026-12-01T23:59:00-05:00', actor: 'neutral', text: 'The 2022–26 collective bargaining agreement expires.', source: 'mlbtr' },
+  { when: '2026-12-02T00:01:00-05:00', actor: 'owners', text: 'Owners lock out the players. Signings, trades and 40-man roster moves stop.', source: 'mlbtr' },
 ]

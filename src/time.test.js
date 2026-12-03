@@ -1,6 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { formatWhen, lockoutDay, daysBetween, localDay } from './time.js'
+import { formatWhen, lockoutDay, daysBetween, localDay, timeAgo } from './time.js'
+
+test('time since the lockout started', () => {
+  const at = (iso) => timeAgo(start, Date.parse(iso))
+  assert.match(at('2026-12-02T00:31:00-05:00'), /\b30\b/) // minutes
+  assert.match(at('2026-12-02T22:01:00-05:00'), /\b22\b/) // hours
+  assert.match(at('2026-12-05T01:00:00-05:00'), /\b3\b/) // days
+  assert.match(at('2026-12-01T00:00:00-05:00'), /\b0\b/) // never negative
+})
 
 test('calendar day math', () => {
   assert.equal(daysBetween('2026-12-02', '2027-03-24'), 112)

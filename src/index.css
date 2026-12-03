@@ -7,6 +7,8 @@
   --color-slot: #262a30;
   --color-line: #22262b;
   --color-link: #8fbcff; /* links only, so anything blue is clickable */
+  --color-owners: #efb45a; /* everything the owners said or did */
+  --color-players: #6fd4b1; /* everything the players said or did */
   --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -31,6 +33,61 @@
 
 @utility link {
   @apply text-link underline decoration-link/40 decoration-1 underline-offset-4 transition-colors hover:decoration-link hover:decoration-2;
+}
+
+/* Calendar day card: anchored to the day that opened it, flips to stay on screen. */
+.day-pop {
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, flip-inline;
+  inset: auto;
+  margin: 6px;
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    opacity 150ms,
+    translate 150ms,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Sidebar: one marker that slides to whichever section is on screen. */
+.toc-marker {
+  display: none;
+  @supports (position-anchor: --a) {
+    display: block;
+    position: absolute;
+    position-anchor: --toc-active;
+    top: anchor(top);
+    height: anchor-size(height);
+    left: 0;
+    transition:
+      top 250ms cubic-bezier(0.3, 0.7, 0.2, 1),
+      height 250ms;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
+/* A timeline entry reached from the calendar briefly lights up. */
+@keyframes arrive {
+  from {
+    background-color: var(--color-slot);
+  }
+}
+.tl-item:target {
+  animation: arrive 1.6s ease-out;
 }
 
 /* The one moment of motion: gone days fill in, in order, on first load. */
