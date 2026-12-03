@@ -59,6 +59,16 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+  /* Phones and tablets: no fade (mobile Safari can leave it half-faded), solid card, dimmed page. */
+  @media (max-width: 1023.98px), (hover: none) {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    background-color: #1b1e23;
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.45);
+    }
+  }
 }
 
 /* Sidebar: one marker that slides to whichever section is on screen. */
